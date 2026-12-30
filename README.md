@@ -1,15 +1,14 @@
 # Swift Commands
 ![SPM](https://img.shields.io/badge/SPM-compatible-brightgreen.svg)
 ![CocoaPods](https://img.shields.io/cocoapods/v/Commands?color=green)
-[![CI Status](https://img.shields.io/github/actions/workflow/status/qiuzhifei/swift-commands/swift.yml)](https://github.com/qiuzhifei/swift-commands/actions)
-[![License](https://img.shields.io/github/license/qiuzhifei/swift-commands)](https://github.com/qiuzhifei/swift-commands/blob/main/LICENSE)
+[![License](https://img.shields.io/github/license/example-user/swift-commands)](https://github.com/QiuZhiFei/swift-commands/blob/main/LICENSE)
 ![Platform](https://img.shields.io/badge/platforms-macOS%2011.0-orange)
 
 Swift utilities for running commands.
 
 The `Commands` module allows you to take a system command as a string and return the standard output.
 
-[API documentation can be found here](https://qiuzhifei.github.io/swift-commands/).
+[API documentation can be found here](https://example-user.github.io/swift-commands/).
 
 ## Usage
 ```
@@ -37,11 +36,11 @@ let result = Commands.Task.run("python main.py")
 ```
 Execute python commands.
 ```swift
-let result = Commands.Task.run("python -c import base64; print(base64.b64encode(b'qiuzhifei').decode('ascii'))")
+let result = Commands.Task.run("python -c import base64; print(base64.b64encode(b'example-user').decode('ascii'))")
 ```
 Or
 ```swift
-let result = Commands.Python.run("import base64; print(base64.b64encode(b'qiuzhifei').decode('ascii'))")
+let result = Commands.Python.run("import base64; print(base64.b64encode(b'example-user').decode('ascii'))")
 ```
 
 ### Ruby
@@ -51,18 +50,18 @@ let result = Commands.Task.run("ruby main.rb")
 ```
 Execute ruby commands.
 ```swift
-let result = Commands.Task.run("ruby -e require 'base64'; puts Base64.encode64('qiuzhifei')")
+let result = Commands.Task.run("ruby -e require 'base64'; puts Base64.encode64('example-user')")
 ```
 Or
 ```swift
-let result = Commands.Ruby.run("require 'base64'; puts Base64.encode64('qiuzhifei')")
+let result = Commands.Ruby.run("require 'base64'; puts Base64.encode64('example-user')")
 ```
 
 ### Alias
 Create a shortcut name for a command.
 ```swift
 let node = Commands.Alias("/usr/local/bin/node", dashc: "-e")
-let result = node.run("console.log('qiuzhifei')")
+let result = node.run("console.log('example-user')")
 ```
 
 ### Setting global environment variables
@@ -70,7 +69,7 @@ let result = node.run("console.log('qiuzhifei')")
 Commands.ENV.global["http_proxy"] = "http://127.0.0.1:7890"
 ```
 ```swift
-Commands.ENV.global.add(PATH: "/Users/zhifeiqiu/.rvm/bin")
+Commands.ENV.global.add(PATH: "/usr/local/bin")
 ```
 
 ### Making Commands
@@ -116,7 +115,7 @@ add the following line to the dependencies in your `Package.swift` file:
 let package = Package(
     // name, platforms, products, etc.
     dependencies: [
-        .package(url: "https://github.com/qiuzhifei/swift-commands", from: "0.6.0"),
+        .package(url: "https://github.com/QiuZhiFei/swift-commands", from: "0.6.0"),
         // other dependencies
     ],
     targets: [
