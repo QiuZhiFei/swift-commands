@@ -21,45 +21,45 @@ final class swift_commandsTests: XCTestCase {
   func testCommandsRuby() throws {
     let ruby = Commands.Ruby
     
-    let base64Result = ruby.run("require 'base64'; puts Base64.encode64('example-user')")
+    let base64Result = ruby.run("require 'base64'; puts Base64.encode64('qiuzhifei')")
     XCTAssert(base64Result.isSuccess)
-    XCTAssert(base64Result.output == "example-user".data(using: .utf8)!.base64EncodedString())
+    XCTAssert(base64Result.output == "qiuzhifei".data(using: .utf8)!.base64EncodedString())
     XCTAssert(base64Result.output == "cWl1emhpZmVp")
     
-    XCTAssert(ruby.run("import 'example-user'").isFailure)
+    XCTAssert(ruby.run("import 'qiuzhifei'").isFailure)
   }
   
   func testCommandsPython() throws {
     let python = Commands.Python
     
-    let base64Result = python.run("import base64; print(base64.b64encode(b'example-user').decode('ascii'))")
+    let base64Result = python.run("import base64; print(base64.b64encode(b'qiuzhifei').decode('ascii'))")
     XCTAssert(base64Result.isSuccess)
-    XCTAssert(base64Result.output == "example-user".data(using: .utf8)!.base64EncodedString())
+    XCTAssert(base64Result.output == "qiuzhifei".data(using: .utf8)!.base64EncodedString())
     XCTAssert(base64Result.output == "cWl1emhpZmVp")
     
-    XCTAssert(python.run("import example-user").isFailure)
+    XCTAssert(python.run("import qiuzhifei").isFailure)
   }
   
   func testCommandsNode() throws {
     let node = Commands.Node
     
-    let base64Result = node.run("console.log(Buffer.from('example-user').toString('base64'))")
+    let base64Result = node.run("console.log(Buffer.from('qiuzhifei').toString('base64'))")
     debugPrint(base64Result)
     XCTAssert(base64Result.isSuccess)
-    XCTAssert(base64Result.output == "example-user".data(using: .utf8)!.base64EncodedString())
+    XCTAssert(base64Result.output == "qiuzhifei".data(using: .utf8)!.base64EncodedString())
     XCTAssert(base64Result.output == "cWl1emhpZmVp")
     
-    XCTAssert(node.run("import example-user").isFailure)
+    XCTAssert(node.run("import qiuzhifei").isFailure)
   }
   
   func testCommandsCustom() throws {
     let python = Commands.Alias("python", dashc: "-c")
-    let pythonLogResult = python.run("print('example-user')")
+    let pythonLogResult = python.run("print('qiuzhifei')")
     XCTAssert(pythonLogResult.isSuccess)
-    XCTAssert(pythonLogResult.output == "example-user")
+    XCTAssert(pythonLogResult.output == "qiuzhifei")
     
     let node = Commands.Alias("node1", dashc: "-e")
-    let nodeLogResult = node.run("console.log('example-user')")
+    let nodeLogResult = node.run("console.log('qiuzhifei')")
     XCTAssert(nodeLogResult.isFailure)
   }
   
@@ -84,20 +84,20 @@ final class swift_commandsTests: XCTestCase {
     
     // ruby
     XCTAssertEqual(
-      Commands.Ruby.run("require 'base64'; puts Base64.encode64('example-user')"),
-      Commands.Task.run("ruby -e require 'base64'; puts Base64.encode64('example-user')")
+      Commands.Ruby.run("require 'base64'; puts Base64.encode64('qiuzhifei')"),
+      Commands.Task.run("ruby -e require 'base64'; puts Base64.encode64('qiuzhifei')")
     )
     
     // python
     XCTAssertEqual(
-      Commands.Python.run("import base64; print(base64.b64encode(b'example-user').decode('ascii'))"),
-      Commands.Task.run("python -c import base64; print(base64.b64encode(b'example-user').decode('ascii'))")
+      Commands.Python.run("import base64; print(base64.b64encode(b'qiuzhifei').decode('ascii'))"),
+      Commands.Task.run("python -c import base64; print(base64.b64encode(b'qiuzhifei').decode('ascii'))")
     )
     
     // node
     XCTAssertEqual(
-      Commands.Node.run("console.log(Buffer.from('example-user').toString('base64'))"),
-      Commands.Task.run("node -e console.log(Buffer.from('example-user').toString('base64'))")
+      Commands.Node.run("console.log(Buffer.from('qiuzhifei').toString('base64'))"),
+      Commands.Task.run("node -e console.log(Buffer.from('qiuzhifei').toString('base64'))")
     )
   }
   

@@ -2,7 +2,7 @@
 //  CommandsAlias.swift
 //
 //
-//  Created by project contributors on 2021/8/24.
+//  Created by zhifei qiu on 2021/8/24.
 //
 
 import Foundation
